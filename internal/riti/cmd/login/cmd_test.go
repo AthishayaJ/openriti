@@ -27,7 +27,9 @@ func TestNewLoginCmd_Flags(t *testing.T) {
 	for _, name := range []string{"client-credentials", "client-id", "client-secret", "scope", "credential"} {
 		assert.NotNil(t, cmd.Flags().Lookup(name), "expected flag %q", name)
 	}
-	assert.Equal(t, "string", cmd.Flags().Lookup("scope").Value.Type())
+	if scopeFlag := cmd.Flags().Lookup("scope"); scopeFlag != nil {
+		assert.Equal(t, "string", scopeFlag.Value.Type())
+	}
 }
 
 func TestNewLoginCmd_RunE_NoConfig(t *testing.T) {
