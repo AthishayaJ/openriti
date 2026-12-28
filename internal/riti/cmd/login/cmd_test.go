@@ -24,7 +24,7 @@ func TestNewLoginCmd_Structure(t *testing.T) {
 func TestNewLoginCmd_Flags(t *testing.T) {
 	cmd := NewLoginCmd()
 
-	for _, name := range []string{"client-credentials", "client-id", "client-secret", "credential"} {
+	for _, name := range []string{"client-credentials", "client-id", "client-secret", "scope", "credential"} {
 		assert.NotNil(t, cmd.Flags().Lookup(name), "expected flag %q", name)
 	}
 }
