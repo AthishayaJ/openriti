@@ -104,6 +104,14 @@ func TestCanRefresh(t *testing.T) {
 			want: false,
 		},
 		{
+			name: "non-authorization_code method with refresh token and no client credentials",
+			cred: &config.Credential{
+				AuthMethod:   "pkce",
+				RefreshToken: "refresh-token",
+			},
+			want: false,
+		},
+		{
 			name: "client credentials present",
 			cred: &config.Credential{
 				ClientID:     "client-id",
